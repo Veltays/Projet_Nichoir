@@ -1,0 +1,101 @@
+.bird__nest-data {
+    flex-shrink: 0;
+    font-family: var(--font-family-primary);
+    color: var(--color-dark-green);
+}
+
+.bird__visits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--gap-l);
+}
+
+.bird__nest-data h2,
+.bird__nest-data h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semi-bold);
+}
+
+.bird__nest-data p,
+.bird__nest-data table {
+    font-size: var(--font-size-s);
+    line-height: 1.4;
+}
+
+.bird__nest-data p {
+    color: var(--color-light-green);
+}
+
+.bird__latest-visit,
+.bird__visits-history {
+    padding: var(--padding-xl);
+    background: var(--color-white);
+    border-radius: var(--radius-l);
+}
+
+.bird__latest-visit {
+    display: grid;
+    grid-template-columns: 3fr 5fr 3fr;
+    gap: var(--gap-xl);
+    margin-bottom: var(--gap-xl);
+}
+
+.bird__visit-photo img {
+    width: var(--size-full);
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+    margin-bottom: var(--gap-s);
+}
+
+.bird__visit-details,
+.bird__visit-count {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-m);
+}
+
+.bird__visit-count,
+.bird__nest-data > .bird__visits-header p {
+    padding: var(--padding-l);
+    background: var(--color-light-gray);
+    border-radius: var(--radius-l);
+}
+
+.bird__visit-count p:first-child {
+    font-size: var(--font-size-xxxl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-dark-green);
+}
+
+.bird__nest-data .bird__visit-date {
+    margin: var(--gap-s) 0;
+    font-size: var(--font-size-m);
+    color: var(--color-dark-green);
+}
+
+.bird__visits-history table {
+    width: var(--size-full);
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.bird__visits-history th,
+.bird__visits-history td {
+    padding: var(--padding-s) 0;
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+.bird__visits-history th {
+    color: var(--color-light-green);
+    font-weight: var(--font-weight-medium);
+}
+
+.bird__visits-history img {
+    display: block;
+    width: 44px;
+    height: 28px;
+    object-fit: cover;
+    border-radius: var(--radius-xs);
+}
