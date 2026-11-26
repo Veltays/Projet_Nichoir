@@ -5,7 +5,8 @@
     display: flex;
     flex-direction: column;
     background-color: var(--color-white);
-    padding: var(--padding-l);
+    padding: var(--padding-xxl);
+    margin: var(--gap-xxl);
     border-radius: var(--radius-l);
 }
 

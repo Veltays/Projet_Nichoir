@@ -19,7 +19,7 @@
 
 .bird__nest-data p,
 .bird__nest-data table {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-m);
     line-height: 1.4;
 }
 
@@ -38,14 +38,14 @@
     display: grid;
     grid-template-columns: 3fr 5fr 3fr;
     gap: var(--gap-xl);
-    margin-bottom: var(--gap-xl);
+    margin-bottom: var(--gap-xxl);
 }
 
 .bird__visit-photo img {
     width: var(--size-full);
     height: 150px;
     object-fit: cover;
-    border-radius: var(--radius-m);
+    border-radius: var(--radius-l);
     margin-bottom: var(--gap-s);
 }
 
@@ -53,7 +53,7 @@
 .bird__visit-count {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-m);
+    gap: var(--gap-l);
 }
 
 .bird__visit-count,
@@ -83,7 +83,7 @@
 
 .bird__visits-history th,
 .bird__visits-history td {
-    padding: var(--padding-s) 0;
+    padding: var(--padding-m) 0;
     border-bottom: 1px solid var(--color-light-gray);
 }
 

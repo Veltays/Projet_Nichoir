@@ -22,7 +22,7 @@
 }
 
 .bird__geographical-distribution p {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-m);
     color: var(--color-light-green);
     line-height: 1.4;
 }

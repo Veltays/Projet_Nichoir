@@ -21,7 +21,7 @@
 .main-section__onboarding{
     width: 100%;
     flex: 0 0 auto;
-    padding: var(--padding-l);
+    padding: var(--padding-xl);
 
     background-color: var(--color-white);
     border-radius: var(--radius-l);
@@ -29,12 +29,12 @@
 
     display: flex;
     flex-direction: column;
-    gap: var(--gap-xxl);
+    gap: var(--gap-xl);
 }
 
 
 .main-section__onboarding-title {
-    font-size: var(--font-size-l);
+    font-size: var(--font-size-s);
     font-family: var(--font-family-secondary);
     text-transform: uppercase;
     color: var(--color-dark-green);
@@ -58,12 +58,12 @@
 
 .main-section__subtitle {
     padding-left: var(--padding-xl);
-    padding-top: var(--padding-l);
-    padding-bottom: var(--padding-xl);
+    padding-top: var(--padding-s);
+    padding-bottom: var(--padding-s);
 
-    margin-left: var(--padding-xl);
+    margin-left: var(--padding-none);
     border-left: 3px solid var(--color-light-green);
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-m);
     font-family: var(--font-family-primary);
 }
 

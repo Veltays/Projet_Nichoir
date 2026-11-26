@@ -14,6 +14,8 @@ function InjectAside() {
 
 
 function InjectTestData() {
+    const birdList = document.querySelector('.main-section__liste-of-bird');
+    if (!birdList) return;
 
     // recupeer fragment et l'inject dans la liste des oiseaux
 
@@ -22,8 +24,6 @@ function InjectTestData() {
         .then(response => response.text())
         .then(data => {
             console.log(data);
-            const birdList = document.querySelector('.main-section__liste-of-bird');
-
             if (birdList) {
                 birdList.insertAdjacentHTML('beforeend', data);
             }
@@ -45,14 +45,12 @@ function EnableGalleryWheelScroll() {
     }, { passive: false });
 }
 
-function init(){
-    InjectAside();
+function InitPage(){
     InjectTestData();
     EnableGalleryWheelScroll();
-
-
 }
 
 
 
-init();
+InjectAside();
+InitPage();
