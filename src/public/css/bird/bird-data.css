@@ -1,6 +1,6 @@
 .bird__bird-data {
     width: var(--size-full);
-    height: 196px;
+    min-height: 196px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     align-self: stretch;
@@ -29,7 +29,7 @@
 }
 
 .bird__bird-data p {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-m);
     line-height: 1.4;
 }
 

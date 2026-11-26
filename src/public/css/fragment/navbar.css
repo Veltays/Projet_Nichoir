@@ -41,47 +41,53 @@
 .navbar__connection-card {
     margin: var(--padding-xl) auto 0;
     width: var(--size-navbar-content-width);
-    min-height: 88px;
-    padding: var(--padding-l);
-    background-color: var(--color-light-green);
-    border-radius: var(--radius-l);
+    padding: var(--padding-m);
+    background-color: var(--color-white-opacity);
+    border-radius: var(--radius-m);
     color: var(--color-white);
     font-family: var(--font-family-primary);
 }
 
 .navbar__connection-name {
-    font-size: var(--font-size-m);
+    font-size: var(--font-size-xs);
     font-weight: var(--font-weight-regular);
     letter-spacing: 0.01em;
+    opacity: var(--opacity-muted);
 }
 
 .navbar__connection-status {
     display: flex;
     align-items: center;
-    gap: var(--gap-l);
-    margin-top: var(--padding-l);
+    gap: var(--gap-s);
+    margin-top: var(--padding-m);
 }
 
-.navbar__connection-status strong {
-    font-size: var(--font-size-xl);
+.navbar__connection-status p {
+    font-size: var(--font-size-s);
     font-weight: var(--font-weight-semi-bold);
 }
 
 .navbar__connection-indicator {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
-    border-radius: 50%;
-    background-color: #b7f36a;
-    position: relative;
-}
-
-.navbar__connection-indicator::after {
-    content: "";
-    position: absolute;
-    inset: 6px;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
     border-radius: 50%;
     background-color: var(--color-white);
+}
+
+.navbar__battery {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
+    margin-left: auto;
+}
+
+.navbar__battery svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
 }
 
 

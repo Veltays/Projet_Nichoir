@@ -1,13 +1,13 @@
 .bird__images{
     position: relative;
-    height: 40%;
+    height: auto;
     width: 100%;
 
 }
 
 .bird__images h1{
     font-family: var(--font-family-primary);
-    font-size: var(--font-size-xxl);
+    font-size: var(--font-size-xl);
     color : var(--color-dark-green);
     margin-bottom: var(--gap-l);
 }
@@ -16,10 +16,10 @@
 .bird__images-list{
     display: flex;
     flex-direction: row;
-    gap: var(--gap-xxl);
+    gap: var(--gap-xl);
     overflow-x: auto;
     overflow-y: hidden;
-    height: 100%;
+    height: 212px;
     width: 100%;
     padding: var(--padding-s);
     mask-image: linear-gradient(to right, transparent, black 18px, black calc(100% - 18px), transparent);

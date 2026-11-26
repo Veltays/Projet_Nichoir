@@ -1,5 +1,5 @@
 .bird__summary{
-    height: 30%;
+    height: auto;
     width: 100%;
     background-color: var(--color-white);
     border-radius: var(--radius-l);
@@ -11,7 +11,7 @@
 
 
 .bird__summary-picture{
-    height: 95%;
+    height: 196px;
     width: 30%;
     background-color: var(--color-light-gray);
     border-radius: var(--radius-l);
@@ -33,9 +33,9 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
-    height: 100%;
+    height: auto;
     padding-left: var(--padding-xl);
-    padding-right: var(--padding-xl);
+    padding-right: var(--padding-none);
     gap: var(--gap-s);
 
 }
@@ -59,14 +59,14 @@
     font-family: var(--font-family-primary);
     font-size: var(--font-size-l);
     color : var(--color-light-green);
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-semi-bold);
     
 }
 
 
 .bird__summary-data h5{
     font-family: var(--font-family-primary);
-    font-size: var(--font-size-l);
+    font-size: var(--font-size-m);
     color : var(--color-light-green);
     font-weight: var(--font-weight-semi-bold);
 }
@@ -74,6 +74,6 @@
 
 .bird__summary-data p{
     font-family: var(--font-family-primary);
-    font-size: var(--font-size-l);
+    font-size: var(--font-size-m);
     
 }
