@@ -7,3 +7,4 @@ src/test_image/
 # Fichiers temporaires générés par Python.
 __pycache__/
 *.py[cod]
+dz
