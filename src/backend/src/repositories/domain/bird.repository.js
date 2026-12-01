@@ -3,14 +3,13 @@ import OpenDB from "../../loaders/database.js";
 const BirdRepository = {
     async create(Nom_Commun) {
         const db = OpenDB();
-        const result = db.prepare("INSERT INTO Espece (Nom_Commun) VALUES (?)").run(Nom_Commun);
-        return { idEspece: result.lastInsertRowid, Nom_Commun };
+        return db.prepare("INSERT INTO Espece (Nom_Commun) VALUES (?) RETURNING *").get(Nom_Commun);
     },
 
     async getAll() {
         const db = OpenDB();
         return db.prepare(`
-            SELECT e.idEspece, e.Nom_Commun, (
+            SELECT e.*, (
                 SELECT c.image_path
                 FROM Identifier i
                 JOIN Capture c ON c.idCapture = i.idCapture
@@ -25,7 +24,11 @@ const BirdRepository = {
 
     async getById(idEspece) {
         const db = OpenDB();
-        return db.prepare("SELECT * FROM Espece WHERE idEspece = ?").get(idEspece);
+        const bird = db.prepare("SELECT * FROM Espece WHERE idEspece = ?").get(idEspece);
+        if (bird) {
+            bird.images = await BirdRepository.getImagePaths(idEspece);
+        }
+        return bird;
     },
 
     async getImagePaths(idEspece) {
@@ -47,8 +50,8 @@ const BirdRepository = {
 
     async update(idEspece, Nom_Commun) {
         const db = OpenDB();
-        const result = db.prepare("UPDATE Espece SET Nom_Commun = ? WHERE idEspece = ?").run(Nom_Commun, idEspece);
-        return { idEspece, updated: result.changes > 0 };
+        const bird = db.prepare("UPDATE Espece SET Nom_Commun = ? WHERE idEspece = ? RETURNING *").get(Nom_Commun, idEspece);
+        return { idEspece, updated: Boolean(bird), bird };
     },
 
     async delete(idEspece) {

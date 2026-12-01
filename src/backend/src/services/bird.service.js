@@ -3,31 +3,24 @@ import BirdRepository from "../repositories/domain/bird.repository.js";
 
 const logger = createLogger("BIRD");
 
-function toBird({ idEspece, Nom_Commun }) {
-    return { id: idEspece, name: Nom_Commun };
-}
-
-export async function getAllBirds() {
+export function getAllBirds() {
     logger.info("Récupération de tous les oiseaux");
-    const birds = await BirdRepository.getAll();
-    return birds.map(bird => ({ ...toBird(bird), imagePath: bird.image_path }));
+    return BirdRepository.getAll();
 }
 
-export async function getBirdById(id) {
-    const bird = await BirdRepository.getById(id);
-    if (!bird) return;
-
-    const images = await BirdRepository.getImagePaths(id);
-    return { ...toBird(bird), images };
+export function getBirdById(id) {
+    logger.info(`Récupération de l'oiseau avec l'ID ${id}`);
+    return BirdRepository.getById(id);
 }
 
-export async function addBird(name) {
-    return toBird(await BirdRepository.create(name));
+export function addBird(name) {
+    logger.info(`Ajout de l'oiseau ${name}`);   
+    return BirdRepository.create(name);
 }
 
 export async function updateBird(id, name) {
-    const { updated } = await BirdRepository.update(id, name);
-    return updated ? { id, name } : undefined;
+    const { bird } = await BirdRepository.update(id, name);
+    return bird;
 }
 
 export async function deleteBird(id) {
