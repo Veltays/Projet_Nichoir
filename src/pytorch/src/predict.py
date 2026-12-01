@@ -1,5 +1,7 @@
 import sys
 import json
+from functools import cache
+
 import torch
 
 from core.config import MODEL_PATH
@@ -9,7 +11,8 @@ from preprocessing.main import preprocess_image
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def predict(image_path):
+@cache
+def load_model():
     checkpoint = torch.load(MODEL_PATH, map_location=device, weights_only=True)
 
     classes = checkpoint["classes"]
@@ -18,7 +21,11 @@ def predict(image_path):
     model.load_state_dict(checkpoint["model_state_dict"])
     model.to(device)
     model.eval()
+    return model, classes
 
+
+def predict(image_path):
+    model, classes = load_model()
     image = preprocess_image(image_path)
     image = image.unsqueeze(0).to(device)
 

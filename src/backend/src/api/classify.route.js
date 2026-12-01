@@ -1,10 +1,10 @@
 import express from "express";
-import ClassifyController from "../controller/bird.controller.js";
+import ClassifyController from "../controller/classify.controller.js";
 
 const router = express.Router();
 
 
-router.get("/:id", ClassifyController.classidfyBirdById);
+router.get("/:id", ClassifyController.classifyBirdById);
 
 
 export default router;

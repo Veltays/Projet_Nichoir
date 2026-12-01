@@ -1,10 +1,9 @@
 import { DatabaseSync } from "node:sqlite";
-import { fileURLToPath } from "node:url";
+import { DATABASE_PATH } from "../constants/domain/path.constants.js";
 
-const databasePath = fileURLToPath(new URL("../database/nesteys.sqlite", import.meta.url));
 let db;
 
 export default function OpenDB() {
-    db ??= new DatabaseSync(databasePath);
+    db ??= new DatabaseSync(DATABASE_PATH);
     return db;
 }
