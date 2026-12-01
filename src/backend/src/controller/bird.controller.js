@@ -4,7 +4,6 @@ import { HTTP } from "../constants/domain/http.constantss.js";
 import { INVALID_BIRD_ID } from "../constants/domain/ErrorConstant.js";
 import { SQLITE_CONSTRAINT_FOREIGNKEY } from "../constants/domain/sql.constants.js";
 import { getBirdId, getBirdName } from "../utils/parser/bird.parser.js";
-import { classifyBirdById } from "../services/bird-classification.service.js";
 
 export default {
     async listBirds(request, response) {
