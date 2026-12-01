@@ -1,6 +1,6 @@
 import express from "express";
-import { fileURLToPath } from "node:url";
 import apiRouter from "./src/api/index.js";
+import { PUBLIC_DIR } from "./src/constants/domain/path.constants.js";
 import { handleError } from "./src/core/errorHandler.js";
 import { createLogger } from "./src/core/logger/index.js";
 import { requestLogger } from "./src/core/logger/middleware.js";
@@ -34,7 +34,7 @@ function initializeMiddleware(app) {
     app.use(requestLogger);
 
     // Middleware pour servir les fichiers statiques.
-    app.use(express.static(fileURLToPath(new URL("../public/", import.meta.url))));
+    app.use(express.static(PUBLIC_DIR));
 
     // Middleware pour gérer les routes de l'API.
     app.use("/api", apiRouter);

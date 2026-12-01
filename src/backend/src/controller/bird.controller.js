@@ -4,6 +4,7 @@ import { HTTP } from "../constants/domain/http.constantss.js";
 import { INVALID_BIRD_ID } from "../constants/domain/ErrorConstant.js";
 import { SQLITE_CONSTRAINT_FOREIGNKEY } from "../constants/domain/sql.constants.js";
 import { getBirdId, getBirdName } from "../utils/parser/bird.parser.js";
+import { classifyBirdById } from "../services/bird-classification.service.js";
 
 export default {
     async listBirds(request, response) {
@@ -22,9 +23,15 @@ export default {
 
     async addBird(request, response) {
         const name = getBirdName(request.body);
-        if (!name) return sendError(response, "Le nom de l’oiseau est requis", HTTP.BAD_REQUEST);
+        if (!name) {
+            return sendError(response, "Le nom de l’oiseau est requis", HTTP.BAD_REQUEST);
+        }
+
 
         const bird = await addBird(name);
+
+        classidfyBirdById(bird.id);
+
         return sendSuccess(response, bird, "Oiseau ajouté", HTTP.CREATED);
     },
 
