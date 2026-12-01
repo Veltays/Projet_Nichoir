@@ -1,3 +1,4 @@
+-- @conn Nesteys
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE MesureBatterie (
