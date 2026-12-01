@@ -1,0 +1,1 @@
+export const SQLITE_CONSTRAINT_FOREIGNKEY = 787;

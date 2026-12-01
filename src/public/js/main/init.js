@@ -20,7 +20,7 @@ async function LoadBirdDetail(detail, id) {
     RenderBirdDetail(detail, "Chargement de la fiche...");
     try {
         const bird = await GetBirdById(id);
-        RenderBirdDetail(detail, bird.name, bird.images);
+        RenderBirdDetail(detail, bird.Nom_Commun, bird.images);
     } catch (error) {
         RenderBirdDetail(detail, error.message);
     }

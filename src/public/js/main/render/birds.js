@@ -21,10 +21,10 @@ export function RenderBirdList(list, birds, html) {
     for (const bird of birds) {
         const card = template.content.firstElementChild.cloneNode(true);
         const link = card.querySelector("a");
-        link.href = `../pages/bird.html?id=${encodeURIComponent(bird.id)}`;
-        link.setAttribute("aria-label", `Voir la fiche de ${bird.name}`);
-        card.querySelector("h2").textContent = bird.name;
-        SetBirdImage(card.querySelector("img"), bird.imagePath, bird.name);
+        link.href = `../pages/bird.html?id=${encodeURIComponent(bird.idEspece)}`;
+        link.setAttribute("aria-label", `Voir la fiche de ${bird.Nom_Commun}`);
+        card.querySelector("h2").textContent = bird.Nom_Commun;
+        SetBirdImage(card.querySelector("img"), bird.image_path, bird.Nom_Commun);
         list.append(card);
     }
 }
