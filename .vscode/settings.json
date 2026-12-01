@@ -2,13 +2,18 @@
     "files.exclude": {
         "src/pytorch/src/preprocessing/pipeline/__pycache__": true
     },
+    "code-runner.showRunIconInEditorTitleMenu": false,
+    "files.associations": {
+        "*.sql": "sqlite"
+    },
+    "code-runner.showRunCommandInEditorContextMenu": false,
     "sqltools.connections": [
         {
             "previewLimit": 100,
             "driver": "SQLite",
             "name": "Nesteys",
             "group": "SmartCities",
-            "database": "src/backend/src/database/nesteys.sqlite"
+            "database": "./src/backend/src/database/nesteys.sqlite"
         }
     ]
 }
