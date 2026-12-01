@@ -1,11 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calendrier - NestEye</title>
+    <link rel="stylesheet" href="../css/calendar/calendar.css" data-page-style>
+    <link rel="stylesheet" href="../css/fragment/navbar.css">
+    <script type="module" src="../js/main/init.js"></script>
 </head>
 <body>
-    
+    <main class="calendar">
+        <header class="calendar__header">
+            <div>
+                <h1>Calendrier des visites</h1>
+                <p>Une détection, une photo. Retrouvez chaque passage au nichoir.</p>
+                <p class="calendar__label" data-calendar-month></p>
+            </div>
+            <a class="calendar__demo" href="?demo=1&amp;date=2026-06-15" data-navigation>Données d’exemple</a>
+        </header>
+
+        <div class="calendar__stats" aria-label="Résumé du mois">
+            <article>
+                <strong data-calendar-total>—</strong>
+                <p>Photos capturées</p>
+                <small>Déclenchées par le capteur</small>
+            </article>
+            <article>
+                <strong data-calendar-visits>—</strong>
+                <p>Jours avec une visite</p>
+                <small data-calendar-days></small>
+            </article>
+            <article>
+                <strong data-calendar-latest>—</strong>
+                <p>Dernière capture</p>
+                <small>Retrouvez-la dans le calendrier</small>
+            </article>
+        </div>
+
+        <p data-calendar-status role="status">Chargement des captures…</p>
+
+        <div class="calendar__content">
+            <section class="calendar__panel" aria-labelledby="calendar-month">
+                <div class="calendar__panel-header">
+                    <div>
+                        <h2 id="calendar-month" class="calendar__date"></h2>
+                        <p>Les photos se rangent au fil des visites.</p>
+                    </div>
+                    <nav class="calendar__months" aria-label="Navigation par mois">
+                        <a data-calendar-prev data-navigation aria-label="Mois précédent">‹</a>
+                        <a data-calendar-next data-navigation aria-label="Mois suivant">›</a>
+                    </nav>
+                </div>
+
+                <div class="calendar__week" aria-hidden="true">
+                    <span>Lun.</span><span>Mar.</span><span>Mer.</span><span>Jeu.</span>
+                    <span>Ven.</span><span>Sam.</span><span>Dim.</span>
+                </div>
+                <div class="calendar__grid"></div>
+                <template id="calendar-day-template">
+                    <button class="calendar__day" type="button">
+                        <span class="calendar__day-number"></span>
+                        <img alt="" hidden>
+                        <small></small>
+                    </button>
+                </template>
+
+                <footer class="calendar__legend">
+                    <span>Jour sélectionné</span>
+                    <span>Les jours sans photo restent vides.</span>
+                </footer>
+            </section>
+
+            <section class="calendar__panel calendar__preview" aria-labelledby="calendar-selected">
+                <header>
+                    <p class="calendar__label">Jour sélectionné</p>
+                    <h2 id="calendar-selected" class="calendar__date"></h2>
+                    <p data-calendar-count aria-live="polite"></p>
+                </header>
+                <div class="calendar__photos"></div>
+                <template id="calendar-photo-template">
+                    <figure class="calendar__photo">
+                        <a><img alt=""></a>
+                        <figcaption>
+                            <time></time>
+                            <small>Photo prise à la détection</small>
+                        </figcaption>
+                    </figure>
+                </template>
+                <p class="calendar__note">Chaque photo correspond à une détection du capteur du nichoir.</p>
+            </section>
+        </div>
+
+        <footer class="calendar__footer">
+            <span>NestEye / Historique des observations</span>
+            <details data-calendar-credits hidden>
+                <summary>Crédits des photos d’exemple</summary>
+                <ul>
+                    <li>Richard Waller, <a href="https://commons.wikimedia.org/wiki/File:Blind_young_Blue_tit_and_Adult_bird.jpg">Mésange bleue et oisillon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+                    <li>Philip Heron (fs-phil), <a href="https://commons.wikimedia.org/wiki/File:Blue_Tit_-Cyanistes_caeruleus_-inside_nest_box-4a.jpg">Mésange bleue couvant ses œufs</a> et <a href="https://commons.wikimedia.org/wiki/File:Blue_Tit_-Cyanistes_caeruleus_-inside_nest_box-4.jpg">Deux mésanges bleues dans le nichoir</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</li>
+                </ul>
+            </details>
+        </footer>
+    </main>
 </body>
 </html>
