@@ -9,13 +9,20 @@ WifiService::WifiService(TimerService timer){
 
 }
 
-void WifiService::connect(const char* ssid, const char* password) {
+bool WifiService::connect(const char* ssid, const char* password, uint32_t timeoutMs) {
     WiFi.mode(WIFI_STA);
     WiFi.begin(ssid, password);
 
     Serial.println("Connexion au Wi-Fi...");
 
+    uint32_t startTime = millis();
+
     while (!isConnected()) {
+        if (millis() - startTime > timeoutMs) {
+            Serial.println("\nEchec de la connexion Wi-Fi (timeout)");
+            return false;
+        }
+
         delay(500);
         Serial.print(".");
     }
@@ -23,8 +30,10 @@ void WifiService::connect(const char* ssid, const char* password) {
     Serial.printf(
         "\nWi-Fi connecté !\n"
         "Adresse IP : %s\n",
-        getIP().toString()
+        getIP().toString().c_str()
     );
+
+    return true;
 }
 
 void WifiService::disconnect() {

@@ -1,7 +1,8 @@
-#include "Clock_service.h"
+#include "clock_service.h"
 
 void ClockService::begin() {
-    configTime(0, 0, "pool.ntp.org");
+    // Fuseau horaire belge : CET (UTC+1) en hiver, CEST (UTC+2) en été
+    configTzTime("CET-1CEST,M3.5.0,M10.5.0/3", "pool.ntp.org");
 }
 
 String ClockService::formatTime(const char* format) {
