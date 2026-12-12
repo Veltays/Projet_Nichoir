@@ -22,7 +22,7 @@ void PirDriver::begin()
 
 
 // Interrupt
-void PirDriver::detect_Motion()
+void IRAM_ATTR PirDriver::detect_Motion()
 {
     motionDetected = true;
 }

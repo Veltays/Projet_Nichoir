@@ -5,43 +5,61 @@
 #include "wifi_driver.h"
 #include "clock_service.h"
 #include "config_service.h"
-
+#include "camera_service.h"
+#include "upload_service.h"
 
 #define PIR_PIN 13
 #define IR_LED_PIN 4
 
-
-
 TimerService timer;
-PirDriver pir(PIR_PIN,timer);
-IrDriver ir(IR_LED_PIN,timer);
+PirDriver pir(PIR_PIN, timer);
+IrDriver ir(IR_LED_PIN, timer);
 WifiService wifi(timer);
 ClockService clockService;
+CameraService camera;                                     // objet caméra
+UploadService upload("http://192.168.2.104:8000/upload"); // récepteur sur le Pi
 
-
-void setup() {
+void setup()
+{
     Serial.begin(115200);
-    
+
     pir.begin();
     ir.begin();
-    wifi.connect(ConfigService::getSsid(1), ConfigService::getPassword(1));
-    clockService.begin();
+    camera.begin(); // démarre la caméra
+    if (wifi.connect(ConfigService::getSsid(1), ConfigService::getPassword(1)))
+    {
+        clockService.begin();
+    }
 
+    pinMode(33, OUTPUT);    // maintien alim batterie
+    digitalWrite(33, HIGH); // sans ça la carte se coupe sur batterie
 }
 
+void loop()
+{
 
+    if (pir.isMotionDetected())
+    {
 
-void loop() {
-
-    
-
-    if(pir.isMotionDetected()) {
-        
-        Serial.print("Mouvement détecté à : ");
         Serial.println(clockService.getTime());
         Serial.println("------------");
-        ir.toggle(1000);
-    } 
+        ir.On();                               // LED IR allumée pendant la photo
+        camera_fb_t *photo = camera.capture(); // prend la photo
+        ir.Off();                              // LED IR éteinte, même si la photo a raté
+        if (photo)
+        {                           // si la photo a réussi
+            uint16_t batteryMv = 0; // pas encore de lecture batterie
+            if (wifi.isConnected())
+            { // envoie seulement si le Wi-Fi est là
+                upload.sendPhoto(photo->buf, photo->len, batteryMv);
+            }
+            else
+            {
+                Serial.println("Wi-Fi absent, photo non envoyée");
+            }
+            camera.release(photo); // libère la mémoire
+        }
+    }
     else
     {
         Serial.print("Aucun mouvement détecté à : ");
@@ -49,7 +67,5 @@ void loop() {
         Serial.println("------------");
     }
 
-
-
-    timer.sleep(2000);
+    timer.sleep(200);
 }

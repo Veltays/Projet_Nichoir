@@ -14,7 +14,7 @@ class WifiService {
 
     public:
         WifiService(TimerService timer);
-        void connect(const char* ssid, const char* password);
+        bool connect(const char* ssid, const char* password, uint32_t timeoutMs = 15000);
         void disconnect();
         bool isConnected();
         IPAddress getIP();
