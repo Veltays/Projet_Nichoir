@@ -23,6 +23,9 @@ void setup()
 {
     Serial.begin(115200);
 
+    pinMode(33, OUTPUT);    // maintien alim batterie
+    digitalWrite(33, HIGH); // sans ça la carte se coupe sur batterie
+
     pir.begin();
     ir.begin();
     camera.begin(); // démarre la caméra
@@ -31,8 +34,6 @@ void setup()
         clockService.begin();
     }
 
-    pinMode(33, OUTPUT);    // maintien alim batterie
-    digitalWrite(33, HIGH); // sans ça la carte se coupe sur batterie
 }
 
 void loop()
