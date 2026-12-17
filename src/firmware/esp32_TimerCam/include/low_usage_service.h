@@ -1,6 +1,6 @@
 #ifndef LOW_USAGE_SERVICE_H
 #define LOW_USAGE_SERVICE_H
-#define IR_RESET_PIN 4
+#define IR_PIN 4 // GPIO4 : allume la LED IR et efface la mémoire du PIR (bascule CD4013)
 #include <Arduino.h>
 
 class LowUsageService {
