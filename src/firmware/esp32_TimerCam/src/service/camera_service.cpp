@@ -80,3 +80,12 @@ camera_fb_t* CameraService::capture() {
 void CameraService::release(camera_fb_t* fb) {
     if (fb) esp_camera_fb_return(fb);          // rend la mémoire à la caméra
 }
+
+void CameraService::sleep() {
+    sensor_t* s = esp_camera_sensor_get();           // accès aux registres du capteur
+    if (s) {
+        s->set_reg(s, 0x3008, 0x40, 0x40);           // bit 6 = veille logicielle
+        Serial.printf("Capteur 0x3008 = 0x%02X\n", s->get_reg(s, 0x3008, 0xFF)); // vérif
+    }
+    esp_camera_deinit();                             // arrête XCLK et libère la mémoire
+}

@@ -1,13 +1,4 @@
 #include "wifi_driver.h"
-#include "Timer_service.h"
-
-
-
-
-WifiService::WifiService(TimerService timer){
-    _timer = timer;
-
-}
 
 bool WifiService::connect(const char* ssid, const char* password, uint32_t timeoutMs) {
     WiFi.mode(WIFI_STA);
@@ -34,10 +25,6 @@ bool WifiService::connect(const char* ssid, const char* password, uint32_t timeo
     );
 
     return true;
-}
-
-void WifiService::disconnect() {
-    WiFi.disconnect();
 }
 
 bool WifiService::isConnected() {
