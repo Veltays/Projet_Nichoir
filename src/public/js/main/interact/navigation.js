@@ -47,9 +47,12 @@ export function EnableNavigation(InitPage) {
 }
 
 export function UpdateActiveNavigation() {
-    const page = location.pathname;
-    const fromCalendar = page.endsWith("/bird.html") && new URLSearchParams(location.search).has("date");
-    const activePage = fromCalendar || page.endsWith("/calendar.html") ? "calendar.html" : "image.html";
+    let activePage = location.pathname.split("/").pop();
+
+    if (activePage === "bird.html") {
+        const search = new URLSearchParams(location.search);
+        activePage = search.has("date") ? "calendar.html" : "image.html";
+    }
 
     for (const link of document.querySelectorAll(".navbar a[data-navigation]")) {
         const active = new URL(link.href).pathname.endsWith("/" + activePage);

@@ -1,5 +1,5 @@
-async function FetchData(path) {
-    const response = await fetch(path);
+async function FetchData(path, options) {
+    const response = await fetch(path, options);
     const result = await response.json();
 
     if (!response.ok || !result.success) {
@@ -7,6 +7,10 @@ async function FetchData(path) {
     }
 
     return result.data;
+}
+
+export function ClassifyImage(file) {
+    return FetchData("/api/classify", { method: "POST", body: file });
 }
 
 export function GetAllBirds() {

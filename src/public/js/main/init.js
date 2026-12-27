@@ -1,5 +1,6 @@
 import { GetAllBirds, GetCaptures } from "./api/api.js";
 import { BirdDemo } from "./data/bird-demo.js";
+import { InitDashboard } from "./interact/dashboard.js";
 import { EnableGalleryWheelScroll } from "./interact/gallery.js";
 import { EnableNavigation, UpdateActiveNavigation } from "./interact/navigation.js";
 import { RenderBirdDetail, RenderBirdList, RenderBirdProfile } from "./render/birds.js";
@@ -54,9 +55,16 @@ function InitPage() {
     EnableGalleryWheelScroll();
     UpdateActiveNavigation();
 
+    const dashboard = document.querySelector(".dashboard");
+    if (dashboard) {
+        InitDashboard(dashboard);
+        return;
+    }
+
     const search = new URLSearchParams(location.search);
     const date = search.get("date") || "";
     const demo = search.get("demo") === "1";
+
     const calendar = document.querySelector(".calendar");
     if (calendar) {
         LoadCalendar(calendar, date, demo);
@@ -66,14 +74,19 @@ function InitPage() {
     const list = document.querySelector(".main-section__liste-of-bird");
     if (list) {
         LoadBirdList(list);
+        return;
     }
 
     const detail = document.querySelector(".bird__main-container");
     if (!detail) return;
-    const id = search.get("id");
+
     if (date) {
         LoadBirdDay(detail, date, demo);
-    } else if (id) {
+        return;
+    }
+
+    const id = search.get("id");
+    if (id) {
         const bird = BirdDemo.find(bird => String(bird.idEspece) === id);
         RenderBirdProfile(detail, bird);
     }
