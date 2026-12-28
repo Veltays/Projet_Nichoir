@@ -1,4 +1,4 @@
-const percent = new Intl.NumberFormat("fr-BE", {
+const percent = new Intl.NumberFormat("en-GB", {
     style: "percent",
     maximumFractionDigits: 2
 });
@@ -15,7 +15,7 @@ export function ResetPhoto(main) {
     preview.hidden = true;
     preview.removeAttribute("src");
     main.querySelector("#prompt").hidden = false;
-    main.querySelector(".choose").textContent = "Choisir une photo";
+    main.querySelector(".choose").textContent = "Choose a photo";
 }
 
 export async function RenderPhoto(main, file) {
@@ -26,14 +26,14 @@ export async function RenderPhoto(main, file) {
         preview.src = url;
         await preview.decode();
     } catch {
-        throw new Error("Impossible de lire cette image.");
+        throw new Error("Unable to read this image.");
     } finally {
         URL.revokeObjectURL(url);
     }
 
     preview.hidden = false;
     main.querySelector("#prompt").hidden = true;
-    main.querySelector(".choose").textContent = "Changer de photo";
+    main.querySelector(".choose").textContent = "Change photo";
 }
 
 export function RenderPrediction(main, result) {
@@ -51,12 +51,12 @@ export function RenderPrediction(main, result) {
 
 function GetSuccessRate(trials) {
     const rated = trials.filter(trial => trial.correct !== undefined);
-    if (!rated.length) return "Aucune prédiction notée";
+    if (!rated.length) return "No predictions rated yet";
 
     const correct = rated.filter(trial => trial.correct).length;
     const rate = percent.format(correct / rated.length);
 
-    return `${rate} de bonnes réponses · ${correct}/${rated.length}`;
+    return `${rate} correct · ${correct}/${rated.length}`;
 }
 
 export function RenderSummary(main, trials) {
@@ -71,7 +71,7 @@ export function RenderSummary(main, trials) {
         const row = document.createElement("li");
         const score = percent.format(trial.confidence);
 
-        let verdict = "Non évalué";
+        let verdict = "Unrated";
         if (trial.correct === true) verdict = "Correct";
         if (trial.correct === false) verdict = "Incorrect";
 

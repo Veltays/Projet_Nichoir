@@ -1,5 +1,4 @@
-import { GetAllBirds, GetCaptures } from "./api/api.js";
-import { BirdDemo } from "./data/bird-demo.js";
+import { GetAllBirds, GetBirdById, GetCaptures } from "./api/api.js";
 import { InitDashboard } from "./interact/dashboard.js";
 import { EnableGalleryWheelScroll } from "./interact/gallery.js";
 import { EnableNavigation, UpdateActiveNavigation } from "./interact/navigation.js";
@@ -8,13 +7,13 @@ import { FormatCalendarDate, RenderCalendar } from "./render/calendar.js";
 import { InjectAside, LoadFragment } from "./render/fragments.js";
 
 async function LoadBirdList(list) {
-    list.textContent = "Chargement des oiseaux...";
+    list.textContent = "Loading birds…";
     try {
         const birds = await GetAllBirds();
         const card = await LoadFragment("bird_card");
         RenderBirdList(list, birds, card);
     } catch (error) {
-        list.textContent = "Impossible de charger les oiseaux.";
+        list.textContent = "Unable to load birds.";
         console.error(error);
     }
 }
@@ -27,7 +26,7 @@ async function LoadCalendar(calendar, date, demo) {
         RenderCalendar(calendar, captures, selected, demo);
         status.hidden = true;
     } catch (error) {
-        status.textContent = "Impossible de charger le calendrier.";
+        status.textContent = "Unable to load the calendar.";
         console.error(error);
     }
 }
@@ -36,18 +35,28 @@ async function LoadBirdDay(detail, date, demo) {
     const back = detail.querySelector(".bird_header-title-return__link");
     const demoQuery = demo ? "&demo=1" : "";
     back.href = `calendar.html?date=${encodeURIComponent(date)}${demoQuery}`;
-    back.textContent = "‹ Retour au calendrier";
-    back.setAttribute("aria-label", "Retour au calendrier");
+    back.textContent = "‹ Back to calendar";
+    back.setAttribute("aria-label", "Back to calendar");
 
-    RenderBirdDetail(detail, "Chargement des photos…");
+    RenderBirdDetail(detail, "Loading photos…");
     try {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Date de capture invalide");
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Invalid capture date");
         const captures = await GetCaptures(date, demo);
         const day = FormatCalendarDate(date, { day: "numeric", month: "long", year: "numeric" });
-        const title = captures.length ? `Photos du ${day}` : `Aucune photo le ${day}`;
+        const title = captures.length ? `Photos from ${day}` : `No photos on ${day}`;
         RenderBirdDetail(detail, title, captures.map(capture => capture.image_path));
     } catch (error) {
         RenderBirdDetail(detail, error.message);
+    }
+}
+
+async function LoadBirdProfile(detail, id) {
+    try {
+        const bird = id ? await GetBirdById(id) : null;
+        if (detail.isConnected) RenderBirdProfile(detail, bird);
+    } catch (error) {
+        console.error(error);
+        RenderBirdProfile(detail, null);
     }
 }
 
@@ -85,11 +94,7 @@ function InitPage() {
         return;
     }
 
-    const id = search.get("id");
-    if (id) {
-        const bird = BirdDemo.find(bird => String(bird.idEspece) === id);
-        RenderBirdProfile(detail, bird);
-    }
+    LoadBirdProfile(detail, search.get("id"));
 }
 
 EnableNavigation(InitPage);

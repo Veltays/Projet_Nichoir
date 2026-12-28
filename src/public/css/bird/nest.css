@@ -1,95 +1,119 @@
-.bird__nest-data {
-    flex-shrink: 0;
-    font-family: var(--font-family-primary);
-    color: var(--color-dark-green);
+.bird__visits-header h2 {
+    font-size: 22px;
+    font-weight: 600;
 }
 
-.bird__visits-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--gap-l);
-}
-
-.bird__nest-data h2,
-.bird__nest-data h3 {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semi-bold);
-}
-
-.bird__nest-data p,
-.bird__nest-data table {
-    font-size: var(--font-size-m);
-    line-height: 1.4;
-}
-
-.bird__nest-data p {
+.bird__visits-header p {
+    border-radius: 20px;
+    padding: 7px 16px;
     color: var(--color-light-green);
+    background: #e9eddc;
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
 }
 
 .bird__latest-visit,
 .bird__visits-history {
-    padding: var(--padding-xl);
+    padding: 20px;
     background: var(--color-white);
     border-radius: var(--radius-l);
 }
 
 .bird__latest-visit {
     display: grid;
-    grid-template-columns: 3fr 5fr 3fr;
-    gap: var(--gap-xl);
-    margin-bottom: var(--gap-xxl);
+    grid-template-columns: 27% 1fr 24%;
+    gap: 28px;
+    margin-bottom: var(--gap-xl);
+}
+
+.bird__visit-photo {
+    color: var(--color-light-green);
+    font-size: 10px;
 }
 
 .bird__visit-photo img {
-    width: var(--size-full);
-    height: 150px;
+    display: block;
+    width: 100%;
+    height: 142px;
     object-fit: cover;
-    border-radius: var(--radius-l);
-    margin-bottom: var(--gap-s);
+    border-radius: var(--radius-s);
+    margin-bottom: 10px;
 }
 
 .bird__visit-details,
 .bird__visit-count {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-l);
+    gap: 10px;
 }
 
-.bird__visit-count,
-.bird__nest-data > .bird__visits-header p {
-    padding: var(--padding-l);
+.bird__visit-details h3 {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.bird__visit-details [data-confidence] {
+    color: var(--color-light-green);
+    font-size: 12px;
+}
+
+.bird__visit-date {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.bird__visit-count {
     background: var(--color-light-gray);
+    padding: 20px;
     border-radius: var(--radius-l);
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .bird__visit-count p:first-child {
-    font-size: var(--font-size-xxxl);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-dark-green);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
 }
 
-.bird__nest-data .bird__visit-date {
-    margin: var(--gap-s) 0;
-    font-size: var(--font-size-m);
-    color: var(--color-dark-green);
+.bird__visit-count small {
+    margin-top: auto;
+    font-weight: 400;
+}
+
+.bird__visits-history {
+    overflow-x: auto;
+}
+
+.bird__visits-history h3 {
+    font-size: 18px;
+    font-weight: 600;
 }
 
 .bird__visits-history table {
-    width: var(--size-full);
+    width: 100%;
     border-collapse: collapse;
     text-align: left;
-}
-
-.bird__visits-history th,
-.bird__visits-history td {
-    padding: var(--padding-m) 0;
-    border-bottom: 1px solid var(--color-light-gray);
+    font-size: 12px;
 }
 
 .bird__visits-history th {
+    padding: 8px 12px 12px 0;
+    font-size: 11px;
+    font-weight: 600;
     color: var(--color-light-green);
-    font-weight: var(--font-weight-medium);
+}
+
+.bird__visits-history td {
+    padding: 5px 12px 5px 0;
+    border-top: 1px solid #e4e7da;
+    white-space: nowrap;
+}
+
+.bird__visits-history tbody tr:hover {
+    background-color: var(--color-light-gray);
 }
 
 .bird__visits-history img {
@@ -98,4 +122,15 @@
     height: 28px;
     object-fit: cover;
     border-radius: var(--radius-xs);
+}
+
+@media (max-width: 480px) {
+    .bird__visits-history {
+        padding: 14px;
+    }
+
+    .bird__visits-history :is(th, td) {
+        padding-right: 6px;
+        white-space: normal;
+    }
 }

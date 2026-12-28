@@ -1,113 +1,131 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bird - NestEye</title>
+    <title>Bird profile · NestEye</title>
     <link rel="stylesheet" href="../css/bird/bird.css" data-page-style>
     <link rel="stylesheet" href="../css/fragment/navbar.css">
     <script type="module" src="../js/main/init.js"></script>
 </head>
 
 <body class="bird__body">
-    <main class="bird__main-container">
+    <main class="bird__main-container" aria-busy="true">
         <header class="bird__header">
             <a href="../pages/image.html" class="bird_header-title-return__link" data-navigation
-                aria-label="Retour à la page principale">‹ Retour à la page principale</a>
-            <h1 class="bird__header-main-title">FICHE OISEAU</h1>
+                aria-label="Back to gallery">‹ Back to gallery</a>
+            <h1 class="bird__header-main-title" aria-live="polite">Loading bird profile…</h1>
+            <p>Meet your nest box visitors</p>
         </header>
 
         <section class="bird__summary">
-            <div class="bird__summary-picture">
-                <img src="../assets/image/TemplateBirdPic.png" alt="">
-            </div>
+            <div class="bird__summary-picture"></div>
             <div class="bird__summary-data">
-                <h1>---</h1>
-                <h3>---</h3>
-                <h4>---</h4>
+                <h1>NA</h1>
+                <h3>NA</h3>
+                <h4></h4>
                 <h5>DESCRIPTION</h5>
-                <p>---</p>
+                <p id="description" class="collapsed">NA</p>
+                <button hidden type="button" aria-controls="description" aria-expanded="false">Read more</button>
             </div>
         </section>
 
         <section class="bird__bird-data">
             <article class="bird__bird-data-habitat-et-alimentation">
                 <h2>Habitat</h2>
-                <p class="bird-data__label">---</p>
-                <h3>Alimentation</h3>
-                <p>---</p>
+                <p class="bird-data__label" data-field="habitat"></p>
+                <h3>Diet</h3>
+                <p data-field="diet"></p>
             </article>
             <article class="bird__bird-data-classifications">
                 <h2>Classification</h2>
-                <p>Famille : ---</p>
-                <p>Espèce : ---</p>
+                <dl>
+                    <dt>Family</dt><dd data-field="family"></dd>
+                    <dt>Genus</dt><dd data-field="genus"></dd>
+                    <dt>Species</dt><dd data-field="scientificName"></dd>
+                </dl>
             </article>
             <article class="bird__bird-data-caracteristique-physique">
-                <h2>Caractéristiques physiques</h2>
+                <h2>Physical characteristics</h2>
                 <div class="bird-data__measurements">
-                    <p>---<br>Taille</p>
-                    <p>---<br>Poids</p>
+                    <p><span data-field="length"></span>Length</p>
+                    <p><span data-field="weight"></span>Weight</p>
                 </div>
-                <h3>Couleurs</h3>
-                <p>---</p>
+                <h3>Colours</h3>
+                <p data-field="plumage"></p>
             </article>
         </section>
 
         <section class="bird__images">
-            <h1>Galerie d’images</h1>
-            <div class="bird__images-list">---</div>
+            <header>
+                <h2>Photo gallery</h2>
+                <small></small>
+            </header>
+            <div class="bird__images-list">NA</div>
         </section>
 
         <section class="bird__geographical-distribution">
             <header class="bird__distribution-header">
-                <h2>Répartition géographique</h2>
-                <p>---</p>
+                <h2>Geographic distribution</h2>
+                <p>NA</p>
             </header>
+            <p data-field="range"></p>
             <div class="bird__distribution-content">
-                <div class="bird__distribution-map" aria-label="Carte de répartition">---</div>
+                <div class="bird__distribution-map" aria-label="Observation map">NA</div>
                 <article class="bird__distribution-card">
-                    <p>Observation sélectionnée</p>
-                    <h3>---</h3>
-                    <p>---</p>
+                    <p>Selected observation</p>
+                    <h3></h3>
+                    <button type="button" hidden>Find town</button>
+                    <p></p>
+                    <small><a data-source="gbif"></a> <a data-source="license">Licence</a></small>
                 </article>
             </div>
         </section>
 
         <section class="bird__nest-data">
             <header class="bird__visits-header">
-                <h2>Les visites dans votre nichoir</h2>
-                <p>Données d’exemple</p>
+                <h2>Visits to your nest box</h2>
+                <p>Nest box records</p>
             </header>
             <div class="bird__latest-visit">
                 <div class="bird__visit-photo">
                     <img src="../assets/image/TemplateBirdPic.png" alt="">
-                    <p>Photo capturée</p>
+                    <p>Captured photo</p>
                 </div>
                 <div class="bird__visit-details">
-                    <p>Dernière détection</p>
-                    <h3>---</h3>
-                    <p class="bird__visit-date">---</p>
+                    <p>Latest detection</p>
+                    <h3>NA</h3>
+                    <p data-confidence></p>
+                    <p class="bird__visit-date">NA</p>
                 </div>
                 <div class="bird__visit-count">
-                    <p>---</p>
-                    <p>détections de cette espèce</p>
+                    <p>NA</p>
+                    <p>detections of this species</p>
+                    <small></small>
                 </div>
             </div>
             <div class="bird__visits-history">
                 <header class="bird__visits-header">
-                    <h3>Historique des visites</h3>
+                    <h3>Visit history</h3>
+                    <small></small>
                 </header>
                 <table>
                     <thead>
-                        <tr><th>Capture</th><th>Date</th><th>Heure</th><th>Espèce identifiée</th></tr>
+                        <tr><th>Capture</th><th>Date</th><th>Time</th><th>Identified species</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>---</td><td>---</td><td>---</td><td>---</td></tr>
+                        <tr><td colspan="4">NA</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
+        <footer class="bird__sources">
+            <a data-source="wiki" hidden>Wikipedia (CC BY-SA)</a>
+            <a data-source="traits" hidden>BirdFYI</a>
+            <a href="https://www.inaturalist.org/">iNaturalist</a>
+            <a href="https://www.gbif.org/">GBIF</a>
+        </footer>
     </main>
 </body>
 

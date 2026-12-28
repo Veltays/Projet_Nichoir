@@ -9,15 +9,16 @@ const BirdRepository = {
     async getAll() {
         const db = OpenDB();
         return db.prepare(`
-            SELECT e.*, (
-                SELECT c.image_path
-                FROM Identifier i
-                JOIN Capture c ON c.idCapture = i.idCapture
-                WHERE i.idEspece = e.idEspece
-                ORDER BY c.date_capture DESC, c.idCapture DESC
-                LIMIT 1
-            ) AS image_path
+            SELECT e.*, c.image_path, c.date_capture, i.confiance_detection, m.niveau_batterie
             FROM Espece e
+            LEFT JOIN Capture c ON c.idCapture = (
+                SELECT c2.idCapture FROM Identifier i2
+                JOIN Capture c2 ON c2.idCapture = i2.idCapture
+                WHERE i2.idEspece = e.idEspece
+                ORDER BY c2.date_capture DESC, c2.idCapture DESC LIMIT 1
+            )
+            LEFT JOIN Identifier i ON i.idCapture = c.idCapture AND i.idEspece = e.idEspece
+            LEFT JOIN MesureBatterie m ON m.idMesure = c.idMesure
             ORDER BY e.idEspece
         `).all();
     },
@@ -26,21 +27,21 @@ const BirdRepository = {
         const db = OpenDB();
         const bird = db.prepare("SELECT * FROM Espece WHERE idEspece = ?").get(idEspece);
         if (bird) {
-            bird.images = await BirdRepository.getImagePaths(idEspece);
+            bird.captures = await BirdRepository.getCaptures(idEspece);
+            bird.images = bird.captures.map(capture => capture.image_path);
         }
         return bird;
     },
 
-    async getImagePaths(idEspece) {
+    async getCaptures(idEspece) {
         const db = OpenDB();
-        const captures = db.prepare(`
-            SELECT c.image_path
+        return db.prepare(`
+            SELECT c.image_path, c.date_capture, i.confiance_detection
             FROM Identifier i
             JOIN Capture c ON c.idCapture = i.idCapture
             WHERE i.idEspece = ?
             ORDER BY c.date_capture DESC, c.idCapture DESC
         `).all(idEspece);
-        return captures.map(capture => capture.image_path);
     },
 
     async getByName(Nom_Commun) {

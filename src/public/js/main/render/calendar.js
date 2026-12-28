@@ -1,5 +1,5 @@
 export function FormatCalendarDate(date, options) {
-    return new Date(date + "T00:00:00Z").toLocaleDateString("fr-BE", {
+    return new Date(date + "T00:00:00Z").toLocaleDateString("en-GB", {
         ...options,
         timeZone: "UTC",
     });
@@ -29,7 +29,7 @@ function RenderCalendarGrid(calendar, firstDay, dayCount, visits, selected) {
         } else {
             const photos = visits.get(key) || [];
             day.setAttribute("aria-label", `${FormatCalendarDate(key, { day: "numeric", month: "long" })}, ${PhotoCount(photos.length)}`);
-            day.querySelector("small").textContent = photos.length ? PhotoCount(photos.length) : "—";
+            day.querySelector("small").textContent = photos.length ? PhotoCount(photos.length) : "NA";
             day.classList.toggle("calendar__day--selected", key === selected);
             day.setAttribute("aria-pressed", String(key === selected));
             day.addEventListener("click", () => {
@@ -58,8 +58,8 @@ function RenderDayPreview(calendar, selected, photos) {
     const title = FormatCalendarDate(selected, { weekday: "long", day: "numeric", month: "long" });
     calendar.querySelector("#calendar-selected").textContent = title;
     calendar.querySelector("[data-calendar-count]").textContent = photos.length
-        ? `${PhotoCount(photos.length)} · ${photos.length} détection${photos.length === 1 ? "" : "s"}`
-        : "Aucune photo prise";
+        ? `${PhotoCount(photos.length)} · ${photos.length} detection${photos.length === 1 ? "" : "s"}`
+        : "No photos taken";
 
     const preview = calendar.querySelector(".calendar__photos");
     const template = calendar.querySelector("#calendar-photo-template");
@@ -71,12 +71,12 @@ function RenderDayPreview(calendar, selected, photos) {
         time.textContent = capture.date_capture.slice(11, 16);
         const image = photo.querySelector("img");
         image.src = capture.image_path;
-        image.alt = `Capture de ${time.textContent}`;
+        image.alt = `Captured at ${time.textContent}`;
         if (capture.idEspece !== null && capture.idEspece !== undefined) {
             const link = photo.querySelector("a");
             link.href = `bird.html?id=${encodeURIComponent(capture.idEspece)}`;
             link.setAttribute("data-navigation", "");
-            link.setAttribute("aria-label", `Ouvrir la fiche de l’oiseau photographié à ${time.textContent}`);
+            link.setAttribute("aria-label", `View the bird photographed at ${time.textContent}`);
         }
         preview.append(photo);
     }
@@ -109,17 +109,17 @@ export function RenderCalendar(calendar, captures, requestedDate, demo) {
     calendar.querySelector("[data-calendar-month]").textContent = monthName;
     calendar.querySelector("[data-calendar-total]").textContent = captures.length;
     calendar.querySelector("[data-calendar-visits]").textContent = visits.size;
-    calendar.querySelector("[data-calendar-days]").textContent = `Sur les ${lastDay.getUTCDate()} jours du mois`;
+    calendar.querySelector("[data-calendar-days]").textContent = `Out of ${lastDay.getUTCDate()} days this month`;
     calendar.querySelector("[data-calendar-latest]").textContent = latest
         ? `${FormatCalendarDate(latest.slice(0, 10), { day: "numeric", month: "long" })} · ${latest.slice(11, 16)}`
-        : "—";
+        : "NA";
     calendar.querySelector("[data-calendar-prev]").href = `?date=${previous.toISOString().slice(0, 7)}${demoQuery}`;
     calendar.querySelector("[data-calendar-next]").href = `?date=${next.toISOString().slice(0, 7)}${demoQuery}`;
     calendar.querySelector("[data-calendar-credits]").hidden = !demo;
     if (demo) {
         const mode = calendar.querySelector(".calendar__demo");
         mode.href = "calendar.html";
-        mode.textContent = "Données d’exemple · quitter";
+        mode.textContent = "Exit sample view";
     }
 
     RenderCalendarGrid(calendar, firstDay, lastDay.getUTCDate(), visits, selected);

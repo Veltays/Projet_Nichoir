@@ -1,30 +1,29 @@
+@import url("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css");
+
 .bird__geographical-distribution {
-    flex-shrink: 0;
-    width: var(--size-full);
     padding: var(--padding-xl);
     background-color: var(--color-white);
     border-radius: var(--radius-l);
-    font-family: var(--font-family-primary);
-    color: var(--color-dark-green);
 }
 
-.bird__distribution-header {
+.bird__distribution-header,
+.bird__visits-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: var(--gap-s);
 }
 
-.bird__distribution-header h2,
-.bird__distribution-card h3 {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semi-bold);
+.bird__distribution-header h2 {
+    font-size: 20px;
+    font-weight: 600;
 }
 
-.bird__geographical-distribution p {
-    font-size: var(--font-size-m);
+.bird__geographical-distribution > p {
     color: var(--color-light-green);
-    line-height: 1.4;
+    font-size: 12px;
 }
 
 .bird__distribution-content {
@@ -36,25 +35,43 @@
 
 .bird__distribution-map,
 .bird__distribution-card {
-    min-height: 250px;
+    min-height: 190px;
     background-color: var(--color-light-gray);
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-m);
 }
 
 .bird__distribution-card {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--gap-m);
-    padding: var(--padding-xl);
+    padding: 20px;
+    font-size: 13px;
+}
+
+.bird__distribution-card h3 {
+    font-weight: 600;
+    font-size: 19px;
 }
 
 .bird__distribution-header p,
-.bird__distribution-card p:first-child {
+.bird__distribution-card p:first-child,
+.bird__visit-details p:first-child {
     text-transform: uppercase;
-    font-size: var(--font-size-xs);
+    color: var(--color-light-green);
+    font-size: 10px;
+    font-weight: 600;
 }
 
-.bird__distribution-note {
-    margin-top: var(--gap-s);
+.bird__distribution-card button {
+    cursor: pointer;
+    padding: 5px 10px;
+    font: 500 12px var(--font-family-primary);
+    border-radius: var(--radius-s);
+    border: 1px solid currentColor;
+    background: var(--color-white);
 }
 
+.bird__distribution-card small {
+    margin-top: auto;
+}

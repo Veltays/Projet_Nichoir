@@ -2,7 +2,7 @@ export async function LoadFragment(name) {
     const url = new URL(`../../../assets/fragment/${name}.html`, import.meta.url);
     const response = await fetch(url);
     if (!response.ok) {
-        throw new Error(`Fragment introuvable : ${name}`);
+        throw new Error(`Missing fragment ${name}`);
     }
 
     return response.text();

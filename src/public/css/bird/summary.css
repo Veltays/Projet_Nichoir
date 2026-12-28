@@ -1,79 +1,72 @@
-.bird__summary{
-    height: auto;
-    width: 100%;
+.bird__summary {
+    display: grid;
+    grid-template-columns: 35.6% 1fr;
+    gap: 28px;
     background-color: var(--color-white);
     border-radius: var(--radius-l);
-    display: flex;
-    align-items: center;
     padding: var(--padding-xl);
 }
 
-
-
-.bird__summary-picture{
-    height: 196px;
-    width: 30%;
-    background-color: var(--color-light-gray);
-    border-radius: var(--radius-l);
-
-
-}
-
-
-.bird__summary-picture img{
-    height: 100%;
+.bird__summary-picture img {
+    display: block;
     width: 100%;
+    height: 212px;
     object-fit: cover;
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-m);
+    transition: filter 180ms;
 }
 
-
-.bird__summary-data{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    height: auto;
-    padding-left: var(--padding-xl);
-    padding-right: var(--padding-none);
-    gap: var(--gap-s);
-
+.bird__summary-picture:hover img {
+    filter: brightness(1.07);
 }
 
-.bird__summary-data h1{
-    font-family: var(--font-family-primary);
-    font-size: var(--font-size-xxxl);
-    color : var(--color-dark-green);
+.bird__summary-picture a {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
-
-.bird__summary-data h3{
-    font-family: var(--font-family-primary);
-    font-size: var(--font-size-xl);
-    color : var(--color-light-green);
-    font-style: italic;
+.bird__summary-picture a:hover {
+    text-decoration: underline;
 }
 
-
-.bird__summary-data h4{
-    font-family: var(--font-family-primary);
-    font-size: var(--font-size-l);
-    color : var(--color-light-green);
-    font-weight: var(--font-weight-semi-bold);
-    
+.bird__summary-data h1 {
+    font-size: 30px;
 }
 
-
-.bird__summary-data h5{
-    font-family: var(--font-family-primary);
-    font-size: var(--font-size-m);
-    color : var(--color-light-green);
-    font-weight: var(--font-weight-semi-bold);
+.bird__summary-data h3 {
+    color: var(--color-light-green);
+    font: italic 400 16px/1.4 var(--font-family-primary);
 }
 
+.bird__summary-data h4 {
+    margin-top: 8px;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--color-light-green);
+}
 
-.bird__summary-data p{
-    font-family: var(--font-family-primary);
-    font-size: var(--font-size-m);
-    
+.bird__summary-data h5 {
+    margin: 20px 0 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--color-light-green);
+}
+
+.bird__summary-data .collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.bird__summary-data button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    margin-top: 6px;
+    font: 600 12px var(--font-family-primary);
 }

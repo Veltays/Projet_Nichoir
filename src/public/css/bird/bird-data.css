@@ -1,54 +1,76 @@
 .bird__bird-data {
-    width: var(--size-full);
-    min-height: 196px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    align-self: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap-xl);
 }
 
 .bird__bird-data article {
-    background-color: var(--color-white);
+    background: var(--color-white);
     border-radius: var(--radius-l);
-    padding: var(--padding-xl);
-    color: var(--color-dark-green);
-    font-family: var(--font-family-primary);
+    padding: 18px 24px 24px;
+    font-size: 13px;
+    transition: box-shadow 180ms;
+}
+
+.bird__bird-data article:hover {
+    box-shadow: 0 5px 18px rgb(40 54 24 / 8%);
 }
 
 .bird__bird-data h2 {
-    margin-bottom: var(--gap-s);
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semi-bold);
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 600;
 }
 
 .bird__bird-data h3 {
-    margin-top: var(--gap-xl);
-    margin-bottom: var(--gap-xs);
-    font-size: var(--font-size-l);
-    font-weight: var(--font-weight-semi-bold);
-}
-
-.bird__bird-data p {
-    font-size: var(--font-size-m);
-    line-height: 1.4;
+    margin: 20px 0 8px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .bird-data__label {
+    font-size: 14px;
+}
+
+.bird__bird-data dl {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 17px 12px;
+    margin-top: 16px;
+}
+
+.bird__bird-data dt {
     color: var(--color-light-green);
 }
 
-.bird__bird-data-classifications p {
-    margin-top: var(--gap-l);
+.bird__bird-data dd {
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+
+.bird__bird-data dd:first-of-type {
+    font-style: normal;
+    font-weight: 500;
 }
 
 .bird-data__measurements {
-    display: flex;
-    gap: var(--gap-xl);
-    margin-top: var(--gap-l);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    color: var(--color-light-green);
+    font-size: 11px;
 }
 
-.bird-data__measurements p {
+.bird-data__measurements span {
+    display: block;
+    white-space: nowrap;
+    margin-bottom: 4px;
+    font-size: 21px;
+    font-weight: 600;
     color: var(--color-dark-green);
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semi-bold);
+}
+
+.bird-data__measurements + h3 {
+    font-size: 12px;
+    color: var(--color-light-green);
 }

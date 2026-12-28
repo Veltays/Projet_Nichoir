@@ -8,19 +8,19 @@ export default {
     async classifyUpload(request, response) {
         const bytes = request.body;
         if (!Buffer.isBuffer(bytes) || !bytes.length) {
-            return sendError(response, "Envoyez une image JPEG, PNG ou WebP.", 415);
+            return sendError(response, "Upload a JPEG, PNG or WebP image.", 415);
         }
 
         try {
             const result = await classifyUpload(bytes);
 
             if (!result) {
-                return sendError(response, "Image illisible ou non prise en charge.", 422);
+                return sendError(response, "Unreadable or unsupported image.", 422);
             }
 
             return sendSuccess(response, result);
         } catch {
-            const message = "Le modèle est indisponible. Réessayez dans un instant.";
+            const message = "The model is unavailable. Try again shortly.";
             return sendError(response, message, 503);
         }
     },
@@ -30,7 +30,7 @@ export default {
         if (!id) return sendError(response, INVALID_BIRD_ID, HTTP.BAD_REQUEST);
 
         const result = await classifyBirdById(id);
-        if (!result) return sendError(response, "Oiseau ou image introuvable", HTTP.NOT_FOUND);
+        if (!result) return sendError(response, "Bird or image not found", HTTP.NOT_FOUND);
         return sendSuccess(response, result);
     },
 };

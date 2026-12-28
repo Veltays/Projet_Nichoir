@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,23 +14,23 @@
         <div class="workspace">
             <h1>Dashboard</h1>
 
-            <nav aria-label="Vues du dashboard">
-                <button aria-pressed="true" aria-controls="test">Tester le modèle</button>
+            <nav aria-label="Dashboard views">
+                <button aria-pressed="true" aria-controls="test">Test the model</button>
                 <button aria-pressed="false" aria-controls="summary">
-                    Bilan de session <span id="count">0</span>
+                    Session summary <span id="count">0</span>
                 </button>
             </nav>
 
             <section id="test">
                 <div class="analysis">
                     <div class="upload">
-                        <h2>Photo à analyser</h2>
+                        <h2>Photo to analyse</h2>
 
                         <label class="drop">
                             <input type="file"
                                    accept="image/jpeg,image/png,image/webp"
-                                   aria-label="Choisir une photo">
-                            <img id="preview" alt="Photo sélectionnée" hidden>
+                                   aria-label="Choose a photo">
+                            <img id="preview" alt="Selected photo" hidden>
 
                             <span id="prompt">
                                 <svg viewBox="0 0 24 24" fill="none"
@@ -38,64 +38,64 @@
                                      stroke-linejoin="round" aria-hidden="true">
                                     <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
                                 </svg>
-                                <strong>Glissez votre photo ici</strong>
-                                JPG, PNG ou WebP · 8 Mo maximum
+                                <strong>Drop a photo here</strong>
+                                JPG, PNG or WebP · 8 MB maximum
                             </span>
-                            <span class="choose">Choisir une photo</span>
+                            <span class="choose">Choose a photo</span>
                         </label>
                     </div>
 
                     <div class="result" aria-live="polite">
-                        <h2>Résultat de l’analyse</h2>
+                        <h2>Analysis result</h2>
 
                         <div class="waiting">
                             <img src="../assets/image/Portrait de la mésange — illustration.png" alt="">
-                            <p>Ajoutez une photo pour découvrir quelle espèce le modèle reconnaît.</p>
+                            <p>Add a photo to see which species the model recognises.</p>
                         </div>
 
                         <div id="prediction" hidden>
-                            <small>Espèce prédite</small>
+                            <small>Predicted species</small>
                             <h3></h3>
-                            <p>Confiance du modèle <strong id="score"></strong></p>
-                            <progress max="1" aria-label="Confiance du modèle"></progress>
-                            <p>Est-ce la bonne espèce ?</p>
+                            <p>Model confidence <strong id="score"></strong></p>
+                            <progress max="1" aria-label="Model confidence"></progress>
+                            <p>Is this the right species?</p>
                             <div class="votes">
-                                <button aria-pressed="false" value="yes">Oui</button>
-                                <button aria-pressed="false" value="no">Non</button>
+                                <button aria-pressed="false" value="yes">Yes</button>
+                                <button aria-pressed="false" value="no">No</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <h2>Essayer avec un exemple</h2>
+                <h2>Try a sample photo</h2>
 
                 <div class="examples">
                     <button>
                         <img src="../assets/image/seeder-data-01-mesange-charbonniere.jpg" alt="">
-                        Mésange charbonnière
+                        Great Tit
                     </button>
 
                     <button>
                         <img src="../assets/image/seeder-data-03-rougegorge-familier.jpg" alt="">
-                        Rougegorge familier
+                        European Robin
                     </button>
 
                     <button>
                         <img src="../assets/image/seeder-data-06-sittelle-torchepot.jpg" alt="">
-                        Sittelle torchepot
+                        Eurasian Nuthatch
                     </button>
                 </div>
             </section>
 
             <section id="summary" hidden>
-                <h2>Résultats de vos tests</h2>
+                <h2>Test results</h2>
                 <h3 id="rate"></h3>
                 <p>
-                    Seules les prédictions que vous avez notées comptent.
-                    Ce taux décrit vos essais, pas la précision globale du modèle.
+                    Only predictions you rated count towards this score.
+                    It reflects your own tests.
                 </p>
                 <ol></ol>
-                <button id="reset">Effacer le bilan</button>
+                <button id="reset">Clear results</button>
             </section>
         </div>
     </main>

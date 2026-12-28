@@ -4,6 +4,7 @@ import { HTTP } from "../constants/domain/http.constantss.js";
 import { INVALID_BIRD_ID } from "../constants/domain/ErrorConstant.js";
 import { SQLITE_CONSTRAINT_FOREIGNKEY } from "../constants/domain/sql.constants.js";
 import { getBirdId, getBirdName } from "../utils/parser/bird.parser.js";
+import { getObservationCity } from "../services/bird-data.service.js";
 
 export default {
     async listBirds(request, response) {
@@ -18,6 +19,16 @@ export default {
         const bird = await getBirdById(id);
         if (!bird) return sendError(response, "Oiseau non trouvé", HTTP.NOT_FOUND);
         return sendSuccess(response, bird, "Oiseau récupéré");
+    },
+
+    async getCity(request, response) {
+        const id = getBirdId(request.params.id);
+        const key = getBirdId(request.params.key);
+        if (!id || !key) return sendError(response, "Identifiant invalide", HTTP.BAD_REQUEST);
+        const bird = await getBirdById(id);
+        if (!bird) return sendError(response, "Oiseau non trouvé", HTTP.NOT_FOUND);
+        const point = bird.profile.observations?.find(o => o.key === key);
+        return sendSuccess(response, await getObservationCity(point));
     },
 
     async addBird(request, response) {

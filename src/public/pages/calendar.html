@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendrier - NestEye</title>
+    <title>Calendar - NestEye</title>
     <link rel="stylesheet" href="../css/calendar/calendar.css" data-page-style>
     <link rel="stylesheet" href="../css/fragment/navbar.css">
     <script type="module" src="../js/main/init.js"></script>
@@ -12,49 +12,49 @@
     <main class="calendar">
         <header class="calendar__header">
             <div>
-                <h1>Calendrier des visites</h1>
-                <p>Une détection, une photo. Retrouvez chaque passage au nichoir.</p>
+                <h1>Visit calendar</h1>
+                <p>Each detection captures a photo. Browse visits by date.</p>
                 <p class="calendar__label" data-calendar-month></p>
             </div>
-            <a class="calendar__demo" href="?demo=1&amp;date=2026-06-15" data-navigation>Données d’exemple</a>
+            <a class="calendar__demo" href="?demo=1&amp;date=2026-06-15" data-navigation>Sample data</a>
         </header>
 
-        <div class="calendar__stats" aria-label="Résumé du mois">
+        <div class="calendar__stats" aria-label="Monthly summary">
             <article>
-                <strong data-calendar-total>—</strong>
-                <p>Photos capturées</p>
-                <small>Déclenchées par le capteur</small>
+                <strong data-calendar-total>NA</strong>
+                <p>Photos taken</p>
+                <small>Triggered by the sensor</small>
             </article>
             <article>
-                <strong data-calendar-visits>—</strong>
-                <p>Jours avec une visite</p>
+                <strong data-calendar-visits>NA</strong>
+                <p>Days with visits</p>
                 <small data-calendar-days></small>
             </article>
             <article>
-                <strong data-calendar-latest>—</strong>
-                <p>Dernière capture</p>
-                <small>Retrouvez-la dans le calendrier</small>
+                <strong data-calendar-latest>NA</strong>
+                <p>Latest capture</p>
+                <small>View it in the calendar</small>
             </article>
         </div>
 
-        <p data-calendar-status role="status">Chargement des captures…</p>
+        <p data-calendar-status role="status">Loading photos…</p>
 
         <div class="calendar__content">
             <section class="calendar__panel" aria-labelledby="calendar-month">
                 <div class="calendar__panel-header">
                     <div>
                         <h2 id="calendar-month" class="calendar__date"></h2>
-                        <p>Les photos se rangent au fil des visites.</p>
+                        <p>Select a day to see its photos.</p>
                     </div>
-                    <nav class="calendar__months" aria-label="Navigation par mois">
-                        <a data-calendar-prev data-navigation aria-label="Mois précédent">‹</a>
-                        <a data-calendar-next data-navigation aria-label="Mois suivant">›</a>
+                    <nav class="calendar__months" aria-label="Browse months">
+                        <a data-calendar-prev data-navigation aria-label="Previous month">‹</a>
+                        <a data-calendar-next data-navigation aria-label="Next month">›</a>
                     </nav>
                 </div>
 
                 <div class="calendar__week" aria-hidden="true">
-                    <span>Lun.</span><span>Mar.</span><span>Mer.</span><span>Jeu.</span>
-                    <span>Ven.</span><span>Sam.</span><span>Dim.</span>
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
+                    <span>Fri</span><span>Sat</span><span>Sun</span>
                 </div>
                 <div class="calendar__grid"></div>
                 <template id="calendar-day-template">
@@ -66,14 +66,14 @@
                 </template>
 
                 <footer class="calendar__legend">
-                    <span>Jour sélectionné</span>
-                    <span>Les jours sans photo restent vides.</span>
+                    <span>Selected day</span>
+                    <span>Empty days have no photos.</span>
                 </footer>
             </section>
 
             <section class="calendar__panel calendar__preview" aria-labelledby="calendar-selected">
                 <header>
-                    <p class="calendar__label">Jour sélectionné</p>
+                    <p class="calendar__label">Selected day</p>
                     <h2 id="calendar-selected" class="calendar__date"></h2>
                     <p data-calendar-count aria-live="polite"></p>
                 </header>
@@ -83,21 +83,21 @@
                         <a><img alt=""></a>
                         <figcaption>
                             <time></time>
-                            <small>Photo prise à la détection</small>
+                            <small>Captured on detection</small>
                         </figcaption>
                     </figure>
                 </template>
-                <p class="calendar__note">Chaque photo correspond à une détection du capteur du nichoir.</p>
+                <p class="calendar__note">Each photo corresponds to one detection in your nest box.</p>
             </section>
         </div>
 
         <footer class="calendar__footer">
-            <span>NestEye / Historique des observations</span>
+            <span>NestEye / Observation history</span>
             <details data-calendar-credits hidden>
-                <summary>Crédits des photos d’exemple</summary>
+                <summary>Sample photo credits</summary>
                 <ul>
-                    <li>Richard Waller, <a href="https://commons.wikimedia.org/wiki/File:Blind_young_Blue_tit_and_Adult_bird.jpg">Mésange bleue et oisillon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
-                    <li>Philip Heron (fs-phil), <a href="https://commons.wikimedia.org/wiki/File:Blue_Tit_-Cyanistes_caeruleus_-inside_nest_box-4a.jpg">Mésange bleue couvant ses œufs</a> et <a href="https://commons.wikimedia.org/wiki/File:Blue_Tit_-Cyanistes_caeruleus_-inside_nest_box-4.jpg">Deux mésanges bleues dans le nichoir</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</li>
+                    <li>Richard Waller, <a href="https://commons.wikimedia.org/wiki/File:Blind_young_Blue_tit_and_Adult_bird.jpg">Blue tit and chick</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+                    <li>Philip Heron (fs-phil), <a href="https://commons.wikimedia.org/wiki/File:Blue_Tit_-Cyanistes_caeruleus_-inside_nest_box-4a.jpg">Blue tit incubating eggs</a> and <a href="https://commons.wikimedia.org/wiki/File:Blue_Tit_-Cyanistes_caeruleus_-inside_nest_box-4.jpg">Two blue tits in a nest box</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</li>
                 </ul>
             </details>
         </footer>

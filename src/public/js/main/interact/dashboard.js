@@ -22,7 +22,7 @@ function SetLoading(main, loading) {
 async function LoadExample(button) {
     const image = button.querySelector("img");
     const response = await fetch(image.src);
-    if (!response.ok) throw new Error("Exemple indisponible.");
+    if (!response.ok) throw new Error("NA");
 
     return response.blob();
 }
@@ -32,7 +32,7 @@ async function AnalyzePhoto(main, file, example) {
 
     ResetPhoto(main);
     SetLoading(main, true);
-    RenderStatus(main, "Analyse en cours… Le premier chargement peut prendre quelques secondes.");
+    RenderStatus(main, "Analysing… The first run may take a few seconds.");
 
     try {
         if (example) {
@@ -40,7 +40,7 @@ async function AnalyzePhoto(main, file, example) {
         }
 
         if (!file || !imageTypes.includes(file.type) || !file.size || file.size > maxSize) {
-            RenderStatus(main, "Choisissez une seule photo JPEG, PNG ou WebP de 8 Mo maximum.");
+            RenderStatus(main, "Choose one JPEG, PNG or WebP image up to 8 MB.");
             return;
         }
 
@@ -54,7 +54,7 @@ async function AnalyzePhoto(main, file, example) {
         RenderPrediction(main, result);
         RenderSummary(main, trials);
     } catch (error) {
-        const networkError = "Connexion au serveur impossible.";
+        const networkError = "Unable to connect to the server.";
         RenderStatus(main, error instanceof TypeError ? networkError : error.message);
     } finally {
         SetLoading(main, false);

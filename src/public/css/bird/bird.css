@@ -22,29 +22,89 @@
     box-sizing: border-box;
 }
 
-html,
-body{
+html, body {
     height: 100%;
 }
 
-body{
-    width: var(--size-full);
+body {
     display: flex;
-    flex-direction: row;
     overflow: hidden;
 }
 
-
-
-.bird__main-container{
-   flex: 1;
-    min-height: 0;
-    background-color: var(--color-light-gray);
+.bird__main-container {
+    flex: 1;
+    min-width: 0;
+    background: var(--color-light-gray);
+    color: var(--color-dark-green);
+    font: 14px/1.4 var(--font-family-primary);
     display: flex;
-    justify-content: flex-start;
     flex-direction: column;
-    gap: var(--gap-xxl);
-    padding: var(--padding-xxl);
+    gap: var(--gap-xl);
+    padding: clamp(18px, 3vw, 40px);
     overflow-y: auto;
-    overflow-x: hidden;
+}
+
+.bird__main-container > * {
+    flex-shrink: 0;
+}
+
+.bird__main-container[aria-busy] > :not(header),
+.bird__main-container [hidden] {
+    display: none;
+}
+
+.bird__main-container :is(h1, h2, h3) {
+    text-wrap: balance;
+}
+
+.bird__main-container p {
+    text-wrap: pretty;
+}
+
+.bird__main-container a:not(.leaflet-container a),
+.bird__main-container button:not(.leaflet-container button) {
+    color: var(--color-light-green);
+    transition: color 160ms;
+    text-underline-offset: 3px;
+}
+
+.bird__main-container a:not(.leaflet-container a):hover,
+.bird__main-container button:not(.leaflet-container button):hover {
+    color: var(--color-dark-orange);
+}
+
+.bird__main-container small,
+.bird__sources {
+    font-size: 11px;
+    color: var(--color-light-green);
+}
+
+.bird__sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-l);
+}
+
+@media (max-width: 1020px) {
+    .bird__main-container .bird__bird-data,
+    .bird__main-container .bird__distribution-content,
+    .bird__main-container .bird__latest-visit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .bird__main-container .bird__summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bird__main-container .bird__header p {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bird__main-container * {
+        transition: none !important;
+    }
 }

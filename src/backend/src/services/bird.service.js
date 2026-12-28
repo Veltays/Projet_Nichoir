@@ -1,16 +1,23 @@
 import { createLogger } from "../core/logger/index.js";
 import BirdRepository from "../repositories/domain/bird.repository.js";
+import { getBirdProfile, getSpecies } from "./bird-data.service.js";
 
 const logger = createLogger("BIRD");
 
-export function getAllBirds() {
+export async function getAllBirds() {
     logger.info("Récupération de tous les oiseaux");
-    return BirdRepository.getAll();
+    const birds = await BirdRepository.getAll();
+    return Promise.all(birds.map(async bird => {
+        const species = await getSpecies(bird.Nom_Commun);
+        return { ...bird, commonName: species?.preferred_common_name, scientificName: species?.name };
+    }));
 }
 
-export function getBirdById(id) {
+export async function getBirdById(id) {
     logger.info(`Récupération de l'oiseau avec l'ID ${id}`);
-    return BirdRepository.getById(id);
+    const bird = await BirdRepository.getById(id);
+    if (bird) bird.profile = await getBirdProfile(bird.Nom_Commun);
+    return bird;
 }
 
 export function addBird(name) {

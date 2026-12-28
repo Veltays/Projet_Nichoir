@@ -1,7 +1,7 @@
 async function LoadPage(url) {
     const response = await fetch(url);
     if (!response.ok) {
-        throw new Error("Page introuvable");
+        throw new Error("Page not found");
     }
 
     return new DOMParser().parseFromString(await response.text(), "text/html");
